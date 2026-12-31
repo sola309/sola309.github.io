@@ -512,4 +512,41 @@ body.app { grid-template-rows: 22px 34px minmax(0, 1fr); background: #000; }
 .stl.zm .ruler2 .mo { display: block; }
 .ruler2 .mo i { position: absolute; top: 11px; bottom: 0; padding-left: 2px; border-left: 1px solid rgba(255, 255, 255, .12); font: 400 8.5px/1 var(--mono); font-style: normal; color: transparent; }
 .stl.zl .ruler2 .mo i { color: #71717a; }
+.stl.zl:not(.zl2) .ruler2 .mo i.f { color: transparent; }   /* 2 月の数字は年の字のすぐ右 → 狭い時は出さない */
+/* 今日より先(書き出した日から右)= 薄い斜線。右の端に 1 年の余白 */
+.stl .fut { position: absolute; top: 0; bottom: 0; right: 0; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .035) 0 6px, transparent 6px 12px); border-left: 1px dashed rgba(255, 255, 255, .25); }
 .stl .c.k0 { padding: 0 1px; }   /* 11/11 の番号は短い。年の終わりで短くなったクリップでも番号が読めるように */
+
+/* ---- v3e: ホームのはじめの絵 = 左 sola の絵(X のアイコンと同じ)・右「杏子ちゃんとポッキーゲームしたい」の全部 ---- */
+.pv .frames.top2 { display: flex; gap: 0; align-content: normal; min-height: 0; background: #000; }
+.top2 .f { aspect-ratio: auto; }
+.top2 .pic { flex: none; height: 100%; aspect-ratio: 1 / 1; background: #000 center / cover no-repeat; }
+.top2 .kc11 { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 22px;
+  background: linear-gradient(160deg, #22161b, #0c0a0b 70%); overflow: hidden; }
+.kc11 .k1 { font: 400 11px/1 var(--mono); color: var(--cut-b); letter-spacing: .08em; }
+.kc11 .kt { font: 900 clamp(18px, 2.1vw, 30px)/1.25 var(--jp); color: #fff; } .kc11 .kt:hover { color: var(--cut-b); }
+.kc11 .ken { font: 400 11px/1.4 var(--en); color: #a1a1aa; letter-spacing: .04em; }
+.hsg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.hs { position: relative; display: block; border-radius: 3px; overflow: hidden; }
+.hs .hi { display: block; aspect-ratio: 16 / 9; background: #111 center / cover no-repeat; transition: transform .15s ease; }
+.hs:hover .hi { transform: scale(1.06); }
+.hs b { position: absolute; left: 3px; top: 3px; min-width: 15px; padding: 2px 3px; border-radius: 3px; background: rgba(0, 0, 0, .72); font: 700 9.5px/1 var(--mono); color: #fff; text-align: center; }
+.hs:hover, .hs.sel { outline: 2px solid #fff; outline-offset: -2px; }
+.kgo { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; font: 400 12px/1 var(--ui); } .kgo a { color: #ff9db0; } .kgo a:hover { text-decoration: underline; }
+.kc11 .kt span { display: inline-block; }   /* 折り返すなら「杏子ちゃんと / ポッキーゲームしたい」の所で */
+@media (max-width: 960px) {   /* スマホ: 絵と題を横に並べ、15 本は下に幅いっぱい */
+  .pv .frames.top2 { display: grid; grid-template-columns: 30% minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 10px;
+    background: linear-gradient(160deg, #22161b, #0c0a0b 70%); }
+  .top2 .kc11 { display: contents; }
+  .top2 .pic { grid-column: 1; grid-row: 1 / span 3; width: 100%; height: auto; align-self: start; border-radius: 6px; }
+  .kc11 .k1, .kc11 .kt, .kc11 .ken { grid-column: 2; } .kc11 .k1 { align-self: end; }
+  .kc11 .kt { font-size: 17px; } .hsg, .kgo { grid-column: 1 / -1; } .kgo { font-size: 11px; margin-top: 2px; }
+  .hsg { gap: 3px; margin-top: 4px; } .hs b { font-size: 8px; min-width: 12px; padding: 1px 2px; }
+}
+/* KyChaPoGaS のタブのリンク */
+.kcl { display: grid; gap: 6px; margin: 4px 0 6px; }
+.kcl a { display: block; padding: 8px 10px; border-radius: 6px; background: #241a1e; border: 1px solid var(--edge); }
+.kcl a:hover { background: #3a1820; }
+.kcl b { display: block; font: 700 12px/1.3 var(--ui); color: #fff; } .kcl small { display: block; margin-top: 3px; font: 400 11px/1.45 var(--ui); color: #a1a1aa; }
+

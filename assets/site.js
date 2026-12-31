@@ -1,4 +1,4 @@
-/* site-kit v3d — アプリの画面そのもの。
+/* site-kit v3e — アプリの画面そのもの。
    どのページでも同じ: タイムラインのクリップ・左の記事・右の欄のリンクを押すと、まん中のプレビューとクリップ情報がその中身になり、
    再生位置の線が動く。もう一度押すとリンク先へ。本文のページでは本文の上にプレビューが出て、「⟲ 戻す」で本文に戻る。
    右の欄のタブ・スマホの面の切り替え・タイムラインの拡大(つまみ・－＋・Ctrl+ホイール・ピンチ・年を押す)もここ。
@@ -100,7 +100,9 @@
       if (range) range.value = z;
       if (zv) zv.textContent = '×' + (z % 1 ? z.toFixed(2).replace(/0$/, '') : z);
       tl.querySelectorAll('[data-z]').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.z) === z); });
-      tl.classList.toggle('zm', z >= 4); tl.classList.toggle('zl', z >= 8);   // 月の目盛り(×4 から)と月の数字(×8 から)
+      // 月の目盛り: 1 か月の幅(px)で決める(画面の幅で違うので倍率でなく)。線 = 5px から・数字 = 16px から・2 月の数字は年の字と重ならない 36px から
+      var mpx = inner.offsetWidth / Math.max(1, tl.querySelectorAll('.ruler2 [data-y]').length * 12);
+      tl.classList.toggle('zm', mpx >= 5); tl.classList.toggle('zl', mpx >= 16); tl.classList.toggle('zl2', mpx >= 36);
       scroll.scrollLeft = Math.max(0, f * inner.offsetWidth - anchor);
     }
     function toPlayhead() {   // 線は動く途中(0.25 秒)かもしれないので、行き先(style.left の %)から測る
@@ -241,7 +243,7 @@
   }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a.c[data-t], a.clip[data-t], a.si[data-t], a.wk-a[data-t]');
+    var a = e.target.closest('a.c[data-t], a.clip[data-t], a.si[data-t], a.wk-a[data-t], a.hs[data-t]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
     if (a === cur) return;          // 2 回目はふつうにリンクを開く
     e.preventDefault();
@@ -256,7 +258,7 @@
 
   // 同じ並び(タイムラインの行・作品の一覧の種類・左のブログ)の物
   function sibs(a) {
-    var box = a.closest('.ln, .wk-list, .sb-list, .lkp') || a.parentNode;
+    var box = a.closest('.ln, .wk-list, .sb-list, .lkp, .hsg') || a.parentNode;
     return Array.prototype.slice.call(box.querySelectorAll('a[data-t]'));
   }
   // ⏮ ⏭: 同じ行の前後のクリップへ(まだ何も選んでいなければ、見えているいちばん上の行の端から)
